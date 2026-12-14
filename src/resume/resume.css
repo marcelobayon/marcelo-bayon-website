@@ -571,7 +571,9 @@
   .tr-role__highlights,
   .tr-header__tagline,
   .tr-contact,
-  .tr-venture p {
+  .tr-venture p,
+  .tr-venture__meta,
+  .availability {
     color: #222;
   }
   .chip {

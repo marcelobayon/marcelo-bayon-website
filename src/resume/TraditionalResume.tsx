@@ -89,7 +89,18 @@ export default function TraditionalResume({
                 github.com/marcelobayon
               </a>
             </li>
+            <li>
+              <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/marcelo-bayon
+              </a>
+            </li>
           </ul>
+          <p className="availability">{PROFILE.availability}</p>
+          <div className="tr-cta">
+            <a className="btn btn-primary" href={`mailto:${PROFILE.email}`}>
+              Contact
+            </a>
+          </div>
           {reducedMotion && canRide && (
             <p className="tr-note">
               You have reduced-motion enabled, so the text résumé is shown by
@@ -140,21 +151,38 @@ export default function TraditionalResume({
         </section>
 
         <section className="tr-section" aria-labelledby="h-vent">
-          <h2 id="h-vent">Ventures</h2>
+          <h2 id="h-vent">Independent projects</h2>
+          <p>
+            Built to learn by shipping — each one a working app on a real problem
+            in finance or real estate.
+          </p>
           <div className="tr-ventures">
             {VENTURES.map((v) => (
               <article key={v.id} className="tr-venture">
                 <h3>
-                  {v.name} <span className={`status status--${v.status}`}>{v.status.replace("-", " ")}</span>
+                  {v.url ? (
+                    <a href={v.url} target="_blank" rel="noopener noreferrer">
+                      {v.name}
+                    </a>
+                  ) : (
+                    v.name
+                  )}
                 </h3>
                 <p>{v.description}</p>
+                {(v.technologies || v.status) && (
+                  <p className="tr-venture__meta">
+                    {[v.technologies?.join(", "), v.status]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </article>
             ))}
           </div>
         </section>
 
         <section className="tr-section" aria-labelledby="h-pub">
-          <h2 id="h-pub">Publications &amp; certifications</h2>
+          <h2 id="h-pub">Publications</h2>
           {PUBLICATIONS.map((p) => (
             <p key={p.id}>
               <strong>{p.title}.</strong> {p.summary}

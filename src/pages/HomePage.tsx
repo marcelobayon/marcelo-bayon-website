@@ -8,26 +8,18 @@ import {
   EXPERIENCE,
   VENTURES,
   PUBLICATIONS,
-  type VentureStatus,
 } from "../data/resume-content";
 import "./HomePage.css";
-
-const STATUS_LABEL: Record<VentureStatus, string> = {
-  concept: "Concept",
-  prototype: "Prototype",
-  "in-development": "In development",
-  live: "Live",
-  "needs-review": "In progress",
-};
 
 // A few representative roles for the home page; the full list lives at /resume.
 const FEATURED_IDS = ["udaf", "amazon", "braveheart", "taco-fest"];
 
 export default function HomePage() {
   useDocumentHead({
-    title: "Marcelo Bayon — Software Developer & Operational Leader",
+    title:
+      "Marcelo Bayon — Software Developer · Salesforce & Omnistudio · Internal Tools",
     description:
-      "Marcelo Bayon — software developer and operational leader in Salt Lake City. Salesforce/Omnistudio, internal tooling, automation, and the teams behind the work.",
+      "Marcelo Bayon — software developer in Salt Lake City. Salesforce/Omnistudio, internal tools, and automation. Open to full-time roles — Salt Lake City or remote.",
     canonical: "https://resume.marcelobayon.com/",
   });
 
@@ -51,8 +43,12 @@ export default function HomePage() {
             <h1 className="hero__name">{PROFILE.name}</h1>
             <p className="hero__headline">{PROFILE.headline}</p>
             <p className="hero__tagline">{PROFILE.tagline}</p>
+            <p className="availability">{PROFILE.availability}</p>
             <div className="hero__actions">
-              <Link to="/resume" className="btn btn-primary">
+              <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">
+                Contact
+              </a>
+              <Link to="/resume" className="btn btn-ghost">
                 View my interactive résumé →
               </Link>
               <Link to="/resume#resume-text" className="btn btn-ghost">
@@ -131,23 +127,32 @@ export default function HomePage() {
         {/* Ventures */}
         <section className="section container" id="ventures">
           <header className="section__head">
-            <p className="eyebrow">Ventures</p>
-            <h2>Ideas I'm building</h2>
+            <p className="eyebrow">Independent projects</p>
+            <h2>Built to learn by shipping</h2>
             <p className="section__note">
-              Honest status labels — concepts and in-progress products, not
-              overnight unicorns.
+              Each one a working app on a real problem in finance or real estate.
             </p>
           </header>
           <div className="venture-grid">
             {VENTURES.map((v) => (
               <article key={v.id} className="venture-card">
-                <div className="venture-card__head">
-                  <h3>{v.name}</h3>
-                  <span className={`status status--${v.status}`}>
-                    {STATUS_LABEL[v.status]}
-                  </span>
-                </div>
+                <h3>
+                  {v.url ? (
+                    <a href={v.url} target="_blank" rel="noopener noreferrer">
+                      {v.name}
+                    </a>
+                  ) : (
+                    v.name
+                  )}
+                </h3>
                 <p>{v.description}</p>
+                {(v.technologies || v.status) && (
+                  <p className="venture-card__meta">
+                    {[v.technologies?.join(", "), v.status]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </article>
             ))}
           </div>

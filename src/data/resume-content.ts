@@ -32,18 +32,11 @@ export type ResumeItem = {
   verification: Verification;
 };
 
-export type VentureStatus =
-  | "concept"
-  | "prototype"
-  | "in-development"
-  | "live"
-  | "needs-review";
-
 export type ResumeProject = {
   id: string;
   name: string;
   description: string;
-  status: VentureStatus;
+  status?: string;
   url?: string;
   technologies?: string[];
   verification: Verification;
@@ -66,9 +59,8 @@ export type ResumeStation = {
 
 export const PROFILE = {
   name: "Marcelo Bayon",
-  headline: "Software Developer & Operational Leader",
-  tagline:
-    "I build the software and the operations around it — Salesforce/Omnistudio platforms, internal tooling, automation, and the teams that ship them.",
+  headline: "Software Developer · Salesforce & Omnistudio · Internal Tools & Automation",
+  tagline: "I turn messy real-world operations into reliable software.",
   introduction:
     "I started in operations and sales, taught myself to code, and now work where the two meet: turning messy real-world processes into reliable software. I like seeing around corners, building custom tools, and getting ideas all the way to something that works.",
   location: "Salt Lake City, Utah",
@@ -77,11 +69,10 @@ export const PROFILE = {
   email: "Marcelo.Bayon1987@gmail.com",
   links: {
     github: "https://github.com/marcelobayon",
+    linkedin: "https://www.linkedin.com/in/marcelo-bayon/",
     site: "https://marcelobayon.com",
-    // linkedin: add the profile URL to render the LinkedIn link.
   } as Record<string, string>,
-  availability:
-    "Open to software, platform, and operations roles — and to collaborations that combine technology, finance, and real estate.",
+  availability: "Open to full-time roles — Salt Lake City or remote",
 };
 
 export const STATIONS: ResumeStation[] = [
@@ -121,10 +112,10 @@ export const STATIONS: ResumeStation[] = [
   {
     id: "innovation-village",
     title: "Innovation Village",
-    shortLabel: "Ventures & writing",
+    shortLabel: "Projects",
     eyebrow: "Building ideas into products",
     progress: 0.81,
-    summary: "Entrepreneurial ventures and published work — with honest status labels.",
+    summary: "Independent software projects and published work.",
   },
   {
     id: "summit-observatory",
@@ -166,6 +157,17 @@ export const EDUCATION: ResumeItem[] = [
 ];
 
 export const EXPERIENCE: ResumeItem[] = [
+  {
+    id: "albany",
+    title: "Composite Technician",
+    organization: "Albany Engineered Composites",
+    period: "2025 – Present",
+    location: "Salt Lake City, UT",
+    lens: "operations",
+    summary:
+      "Aerospace composites manufacturing on a compressed schedule, while building independent software projects.",
+    verification: "confirmed",
+  },
   {
     id: "udaf",
     title: "Office Solutions Specialist II",
@@ -375,46 +377,42 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const VENTURES: ResumeProject[] = [
   {
-    id: "mitig8-ai",
-    name: "Mitig8 AI",
-    description:
-      "AI-assisted income analysis for self-employed mortgage borrowers — scoring the income that traditional underwriting struggles with.",
-    status: "in-development",
-    technologies: ["Fintech", "ML scoring"],
-    verification: "needs-review",
-  },
-  {
     id: "ground-stasis",
     name: "Ground Stasis",
+    url: "https://groundstasis.com",
     description:
-      "Construction-activity intelligence for lenders — monitoring whether funded projects are actually progressing.",
-    status: "in-development",
-    technologies: ["Satellite / monitoring", "Lending"],
-    verification: "needs-review",
+      "Flags when lender-funded construction sites appear to stall, using Sentinel-2 satellite imagery.",
+    technologies: ["Next.js", "TypeScript"],
+    status: "Live",
+    verification: "confirmed",
   },
   {
     id: "northreserve",
     name: "NorthReserve",
+    url: "https://northreserve.org",
     description:
-      "A financial decision engine and education tools — helping people assess and improve their financial footing.",
-    status: "in-development",
+      "Financial self-assessment and decision engine with a 3D/AR results view.",
+    technologies: ["JavaScript", "Three.js"],
+    status: "Live",
+    verification: "confirmed",
+  },
+  {
+    id: "mitig8-ai",
+    name: "Mitig8 AI",
+    description:
+      "Income analysis for self-employed mortgage borrowers.",
+    status: "In progress",
     verification: "needs-review",
   },
   {
-    id: "mortgagedev",
-    name: "MortgageDev",
+    id: "secd-crf",
+    name: "SECD-CRF",
+    url: "https://github.com/marcelobayon/secd-crf",
     description:
-      "An agentic software concept built specifically for mortgage professionals' workflows.",
-    status: "concept",
-    verification: "needs-review",
-  },
-  {
-    id: "kawsah-studio",
-    name: "Kawsah Studio",
-    description:
-      "Real-estate technology and property-presentation concepts.",
-    status: "concept",
-    verification: "needs-review",
+      "Research project: physics-informed Monte Carlo + CRFs for predicting EUV lithography defects.",
+    technologies: ["Python"],
+    status: "Stage 1 public",
+    verification: "confirmed",
   },
 ];
 
@@ -429,37 +427,32 @@ export const PUBLICATIONS: ResumeItem[] = [
   },
 ];
 
-export const CERTIFICATIONS: ResumeItem[] = [
-  {
-    id: "nlp",
-    title: "NLP Practitioner",
-    summary:
-      "Practitioner-level certification in Neuro-Linguistic Programming (communication and rapport methods — not a clinical or medical credential).",
-    verification: "needs-review",
-  },
-];
+export const CERTIFICATIONS: ResumeItem[] = [];
 
 export const SUMMIT = {
   heading: "Where I'm pointed",
   statement:
-    "I want to work on software that touches the real economy — finance, real estate, operations — and, further out, on bringing capital, science, and vision together to expand what's possible. Short version: practical systems now, ambitious ones next.",
+    "I want to build software that touches the real economy — finance, lending, real estate, and operations — on a team that ships.",
   values: ["Moxie", "Perpetual learning", "Valor", "Boldness", "Integrity"],
 };
 
 /**
  * CONTENT_NOTES — open items for Marcelo. Not rendered publicly.
  *
- * Resolved (Nov 2026): Amazon title set to "Fleet Asset Specialist (L4)";
- * Colorado College degree left off; mortgage *licensure* removed. The mortgage
+ * Resolved (Dec 2026): Headline/tagline moved to the Salesforce/Omnistudio +
+ * internal-tools positioning. Added Composite Technician @ Albany Engineered
+ * Composites (2025–Present, Salt Lake City). Renamed Ventures → Independent
+ * projects and cut to four shipping projects with live links (Ground Stasis,
+ * NorthReserve, Mitig8 AI, SECD-CRF); removed MortgageDev, Kawsah Studio, the
+ * status badges, and the NLP certification. Added LinkedIn to contacts.
+ * Resolved (Nov 2026): Amazon title "Fleet Asset Specialist (L4)"; Colorado
+ * College degree left off; mortgage *licensure* removed. The mortgage
  * loan-officer role is kept as operational experience — say the word to cut it.
  *
  * Still to confirm / fill in:
- * - UDAF end date set to Jul 2025 (the 2025 PDF said "Present" but predates the
- *   departure). Confirm the exact end date.
- * - Alorica (2012–2016), mortgage (2019–2021), and Taco Fest dates are
- *   approximate — confirm.
- * - Contact: using Gmail + GitHub. Add a LinkedIn URL and/or a
- *   marcelo@marcelobayon.com address if you want. Phone omitted (privacy).
+ * - Amazon role still marked needs-review (confirm title/dates).
+ * - UDAF end date set to Jul 2025 — confirm the exact end date.
+ * - Alorica (2012–2016), mortgage (2019–2021), and Taco Fest dates approximate.
  * - Book titles / purchase links — needed to make PUBLICATIONS clickable.
- * - Venture statuses — confirm concept vs in-development per project.
+ * - A marcelo@marcelobayon.com address if you prefer it over Gmail. Phone omitted.
  */

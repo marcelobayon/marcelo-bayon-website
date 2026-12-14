@@ -23,6 +23,14 @@ export default function SiteFooter() {
             >
               GitHub
             </a>
+            <a
+              className="btn btn-ghost"
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
             <Link className="btn btn-ghost" to="/resume">
               Interactive résumé
             </Link>
