@@ -169,3 +169,32 @@ img {
   white-space: nowrap;
   border: 0;
 }
+
+/* "Open to roles" availability line */
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0 0 1.1em;
+  font-weight: 600;
+  color: var(--text);
+}
+.availability::before {
+  content: "";
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+}
+
+/* Project tech · status meta line (replaces the old venture status badges) */
+.venture-card__meta,
+.tr-venture__meta,
+.st-venture__meta {
+  margin: 0.4em 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}

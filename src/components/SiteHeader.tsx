@@ -18,8 +18,9 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="site-header__nav" aria-label="Primary">
+          <Link to="/resume">Resume</Link>
           <a href="/#work">Work</a>
-          <a href="/#ventures">Ventures</a>
+          <a href="/#ventures">Projects</a>
           <Link to="/engineering">Engineering</Link>
           <a href="/#contact">Contact</a>
           <a
@@ -28,6 +29,13 @@ export default function SiteHeader() {
             rel="noopener noreferrer"
           >
             GitHub
+          </a>
+          <a
+            href={PROFILE.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
           </a>
           <Link to="/resume" className="btn btn-primary site-header__cta">
             Interactive résumé

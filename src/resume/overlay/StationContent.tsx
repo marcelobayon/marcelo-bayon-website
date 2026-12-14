@@ -57,6 +57,7 @@ export default function StationContent({ stationId }: { stationId: string }) {
           <p className="st-headline">{PROFILE.headline}</p>
           <p>{PROFILE.introduction}</p>
           <p className="st-muted">{PROFILE.location}</p>
+          <p className="availability">{PROFILE.availability}</p>
           <div className="st-actions">
             <a className="btn btn-primary" href={`mailto:${PROFILE.email}`}>
               Contact
@@ -68,6 +69,14 @@ export default function StationContent({ stationId }: { stationId: string }) {
               rel="noopener noreferrer"
             >
               GitHub
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
             </a>
           </div>
           <p className="st-hint">Scroll to ride the railway — or pick a stop →</p>
@@ -123,15 +132,27 @@ export default function StationContent({ stationId }: { stationId: string }) {
     case "innovation-village":
       return (
         <div className="st-body">
-          <h3 className="st-title">Ventures &amp; writing</h3>
+          <h3 className="st-title">Independent projects</h3>
           <div className="st-ventures">
             {VENTURES.map((v) => (
               <div key={v.id} className="st-venture">
-                <div className="st-venture__head">
-                  <h4>{v.name}</h4>
-                  <span className={`status status--${v.status}`}>{v.status.replace("-", " ")}</span>
-                </div>
+                <h4>
+                  {v.url ? (
+                    <a href={v.url} target="_blank" rel="noopener noreferrer">
+                      {v.name}
+                    </a>
+                  ) : (
+                    v.name
+                  )}
+                </h4>
                 <p>{v.description}</p>
+                {(v.technologies || v.status) && (
+                  <p className="st-venture__meta">
+                    {[v.technologies?.join(", "), v.status]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -166,6 +187,14 @@ export default function StationContent({ stationId }: { stationId: string }) {
               rel="noopener noreferrer"
             >
               GitHub
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
             </a>
           </div>
         </div>
